@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAuth0App.Models"
+             xmlns:viewmodels="clr-namespace:MauiAuth0App.ViewModels"
+             xmlns:converter="clr-namespace:MauiAuth0App.Converter"
+             xmlns:extensions="clr-namespace:MauiAuth0App.Extensions"
+             x:Class="MauiAuth0App.Views.OrganizationsPage"
+             x:DataType="viewmodels:OrganizazionsPageViewModel"
+             Title="OrganizationsPage"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:UnixDateTimeConverter x:Key="UnixDateTimeConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+            <HorizontalStackLayout HorizontalOptions="End"
+                                    VerticalOptions="Start">
+                <ImageButton Source="impostazioni.png"
+                         Command="{Binding GoToCreditsCommand}"
+                         HeightRequest="30"
+                             WidthRequest="30"
+                         HorizontalOptions="End"
+                         VerticalOptions="Start"
+                         Margin="20"/>
+            </HorizontalStackLayout>
+            <Image Source="corvina.png"
+                   Margin="0,40,0,0"
+                   WidthRequest="290"
+                   VerticalOptions="Center"/>
+            <Label Text="{extensions:Translate Name=Organizations}" 
+                   Grid.Row="1"
+                       FontSize="27" 
+                       Margin="20"
+                       TextColor="WhiteSmoke" 
+                       FontFamily="corvina_font" 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Start"
+                       FontAttributes="Bold"/>
+            <VerticalStackLayout>
+                <CollectionView ItemsSource="{Binding Organizations}"
+                                Margin="20"
+                                HeightRequest="390">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"
+                                           ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Organization">
+                            <Border BackgroundColor="#151515"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"                          
+                                    Padding="15,20,20,20">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="25"/>
+                                </Border.StrokeShape>
+                                <HorizontalStackLayout Spacing="10">
+                                    <Image Source="organization.png"
+                                           HeightRequest="50"/>
+                                    <VerticalStackLayout HorizontalOptions="Center" 
+                                                     VerticalOptions="Center"
+                                                     Spacing="2">
+                                        <Label Text="{Binding Id, StringFormat='ID: {0}'}" />
+                                        <!-- prova cambio lingua
+                                        <Label Text="{Binding Name, StringFormat='{extensions:Translate Name=Name} {0}'}"  />
+                                        <Label Text="{Binding Label, StringFormat='{extemsions:Translate Name=Label} {0}'}" />
+                                        <Label Text="{Binding Status, StringFormat='{extensions:Translate Name=Status} {0}'}"  />-->
+                                        <Label Text="{Binding Name, StringFormat='Name: {0}'}"  />
+                                        <Label Text="{Binding Label, StringFormat='Label: {0}'}" />
+                                        <Label Text="{Binding Status, StringFormat='Status: {0}'}"  />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+            <ImageButton Source="logout.png" Command="{Binding LogoutCommand}" HeightRequest="50"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
